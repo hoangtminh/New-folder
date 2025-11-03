@@ -18,7 +18,7 @@ const TimeAndProgress = ({ progressPercentage }) => {
 	};
 
 	return (
-		<div className="space-y-3 bg-white p-3 rounded-lg shadow-lg border-gray-400/70">
+		<div className="w-full space-y-3 bg-white p-3 rounded-lg border-gray-400/70">
 			<span className="text-lg font-medium text-gray-700 capitalize">
 				{sessionData.method}
 			</span>

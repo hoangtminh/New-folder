@@ -14,7 +14,7 @@ const TagSelection = () => {
 	};
 
 	return (
-		<div>
+		<div className="mb-3">
 			<Label className="text-md font-medium mb-3 block">
 				Tags cho phiên học
 			</Label>

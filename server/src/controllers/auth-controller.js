@@ -9,7 +9,7 @@ const loginUser = async (req, res, next) => {
 			httpOnly: true,
 			secure: true,
 			sameSite: "none",
-			maxAge: 15 * 60 * 1000,
+			maxAge: 60 * 60 * 1000,
 		});
 
 		if (req.body.remember) {

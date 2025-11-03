@@ -1,115 +1,36 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
 
-import { Button } from "@/components/ui/button";
-import { Copy, Share2, LogOut } from "lucide-react";
-import { useRealtime } from "@/hooks/use-real-time";
-import { toast } from "sonner";
-import VideoGrid from "@/components/study-room/room/video-grid";
-import Participants from "@/components/study-room/room/participants";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import { useAuth } from "@/hooks/use-auth";
+import { StreamCall, StreamTheme } from "@stream-io/video-react-sdk";
+import RoomSetUp from "@/components/study-room/room/room-setup";
+import MeetingRoom from "@/components/study-room/room/room";
+import Loader from "@/components/study-room/Loader";
+import { getCallById } from "@/hooks/use-call";
 
 const Room = () => {
-	const roomId = "1";
 	const router = useRouter();
-	const { participants, updateParticipant, setParticipants } =
-		useRealtime(roomId);
+	const { id } = useParams();
 
-	const [stream, setStream] = useState(null);
+	const { user, loading } = useAuth();
+	const [isSetUpComplete, setIsSetUpComplete] = useState(false);
+	const { call, isCallLoading } = getCallById(id);
 
-	const [activeRoom] = useState({
-		id: 4,
-		name: "Nhóm học chung",
-		description: "Phòng riêng cho nhóm học chung",
-		host: "Me",
-		participants: 6,
-		maxParticipants: 8,
-		isPrivate: true,
-		createdAt: "1 ngày trước",
-		status: "active",
-		tags: ["Vật lý", "Lớp 12", "Private"],
-	});
-
-	const copyRoomLink = () => {
-		const roomLink = `${window.location.origin}/study-rooms/${activeRoom?.id}`;
-		navigator.clipboard.writeText(roomLink);
-		toast({
-			title: "Đã sao chép",
-			description: "Link phòng học đã được sao chép vào clipboard",
-		});
-	};
-
-	const handleLeaveRoom = () => {
-		stopCamera();
-		toast("Đã rời phòng");
-		router.push("/study-room");
-	};
-
-	const stopCamera = () => {
-		if (stream) {
-			stream.getTracks().forEach((track) => track.stop());
-			setStream(null);
-		}
-	};
+	if (isCallLoading) return <Loader />;
 
 	return (
 		<div className="space-y-3">
-			<div className="lg:col-span-2">
-				{/* Room Header */}
-				<Card className="bg-gradient-to-br from-cyan-50 to-blue-50 border-cyan-200">
-					<CardHeader>
-						<div className="flex items-center justify-between">
-							<div>
-								<CardTitle className="text-xl text-cyan-700">
-									{activeRoom.name}
-								</CardTitle>
-								<CardDescription className="text-cyan-600">
-									{activeRoom.description}
-								</CardDescription>
-							</div>
-							<div className="flex items-center gap-2">
-								<Button
-									className={`bg-white border-2 border-cyan-300`}
-									variant="outline"
-									size="sm"
-									onClick={copyRoomLink}
-								>
-									<Copy className="h-4 w-4 mr-2" />
-									Copy link
-								</Button>
-								<Button variant="outline" size="sm">
-									<Share2 className="h-4 w-4 mr-2" />
-									Chia sẻ
-								</Button>
-								<Button
-									variant="destructive"
-									size="sm"
-									onClick={handleLeaveRoom}
-								>
-									<LogOut className="h-4 w-4 mr-2" />
-									Rời phòng
-								</Button>
-							</div>
-						</div>
-					</CardHeader>
-				</Card>
-			</div>
-			<div className="grid grid-cols-4 gap-3">
-				<div className="col-span-3">
-					<VideoGrid stream={stream} setStream={setStream} />
-				</div>
-				<div>
-					<Participants participants={participants} />
-				</div>
-			</div>
+			<StreamCall call={call}>
+				<StreamTheme className="light">
+					{!isSetUpComplete ? (
+						<RoomSetUp setIsSetupComplete={setIsSetUpComplete} />
+					) : (
+						<MeetingRoom />
+					)}
+				</StreamTheme>
+			</StreamCall>
 		</div>
 	);
 };

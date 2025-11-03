@@ -15,7 +15,6 @@ import Feedback from "@/components/landing-page/feedback";
 const App = () => {
 	return (
 		<div className="min-h-screen bg-blue-200 overflow-x-hidden">
-			<FloatingShapes />
 			<GlassNavigation />
 
 			<main>

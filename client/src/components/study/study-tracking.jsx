@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Button } from "../ui/button";
-import { Brain, Pause, Play, Square } from "lucide-react";
+import { Brain } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 
 import { useStudy } from "@/hooks/use-study-session";
 import FocusChart from "./focus-chart";
-import SubjectAndTags from "./study-tracking/subjects-and-tags";
+import Tags from "./study-tracking/tags";
 import TimeAndProgress from "./study-tracking/time-and-progress";
 import NameAndDescription from "./study-tracking/name-and-description";
 import TaskList from "./study-tracking/task-list";
@@ -113,31 +112,30 @@ const StudyTracking = () => {
 						</CardTitle>
 					</CardHeader>
 					<CardContent className="space-y-6">
-						<div className="grid grid-cols-5 gap-4">
+						{/* <div className="grid grid-cols-5 gap-4">
 							<div className="space-y-2 col-span-3 ">
-								{/* Name and Description */}
 								<NameAndDescription />
 
-								{/* Subjects and Tags */}
-								<SubjectAndTags />
+								</div>
+						</div> */}
+						<div className="flex flex-row gap-4 w-full items-start">
+							<div className="flex flex-col w-full p-4 items-center gap-4 bg-white border border-green-400 rounded-lg shadow-md">
+								<div className="w-full flex gap-3">
+									<TimeAndProgress
+										progressPercentage={progressPercentage}
+									/>
+									<Tags />
+								</div>
 							</div>
-
-							<div className="col-span-2">
-								{/* Time and Progress */}
-								<TimeAndProgress
-									progressPercentage={progressPercentage}
-								/>
-							</div>
+							<TaskList />
 						</div>
 
-						{/* Tasks and Progress */}
-						<div className="grid grid-cols-2 gap-4">
-							<TaskList />
+						{/* <div className="grid grid-cols-2 gap-4">
 							<StudyProgressList
 								activeProgress={activeProgress}
 								changeActiveProgress={changeActiveProgress}
 							/>
-						</div>
+						</div> */}
 
 						<div className="grid grid-cols-1 lg:grid-cols-2">
 							{/* Focus Chart */}

@@ -12,7 +12,7 @@ const Tags = () => {
 	);
 
 	return (
-		<div className="flex flex-col p-3 gap-4 bg-white rounded-lg shadow-lg border-gray-400/70">
+		<div className="w-[60%] flex flex-col p-3 gap-4 bg-white rounded-lg border-gray-400/70">
 			<div className="flex items-center gap-2">
 				<span className="font-medium text-gray-700">Tags:</span>
 				{sessionTags.length > 0 ? (
@@ -30,7 +30,7 @@ const Tags = () => {
 						))}
 					</div>
 				) : (
-					"No tags"
+					"Không có tags"
 				)}
 			</div>
 		</div>

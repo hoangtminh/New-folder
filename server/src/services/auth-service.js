@@ -50,7 +50,7 @@ const loginService = async (req) => {
 		const access_token = jwt.sign(
 			{ _id: user._id, email: user.email },
 			process.env.ACCESS_TOKEN_SECRET,
-			{ expiresIn: 15 * 60 }
+			{ expiresIn: 60 * 60 }
 		);
 
 		const refresh_token = jwt.sign(

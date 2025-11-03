@@ -29,9 +29,9 @@ const StudyMethod = () => {
 			<Tabs
 				value={activeTab}
 				onValueChange={setActiveTab}
-				className="w-full"
+				className="w-full mb-3"
 			>
-				<TabsList className="grid  w-full grid-cols-3 bg-green-500">
+				<TabsList className="grid mb-3 w-full grid-cols-3 bg-green-500">
 					<TabsTrigger
 						className={
 							activeTab !== "countdown" && "text-white font-bold"

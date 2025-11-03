@@ -33,13 +33,6 @@ export default function TasksPage() {
 				<div className="flex flex-row gap-2">
 					<Button
 						variant={`primary`}
-						onClick={() => setAddStudyProgressDialogOpen(true)}
-					>
-						<Plus className="h-4 w-4" />
-						Thêm tiến trình mới
-					</Button>
-					<Button
-						variant={`primary`}
 						onClick={() => setAddTaskDialogOpen(true)}
 					>
 						<Plus className="h-4 w-4" />
@@ -49,9 +42,6 @@ export default function TasksPage() {
 				{/* Add tasks */}
 				<AddTask />
 				<EditTask />
-
-				<AddStudyProgress />
-				<EditStudyProgress />
 			</div>
 
 			{/* Overview Stats */}

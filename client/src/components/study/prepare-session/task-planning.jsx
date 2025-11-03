@@ -41,7 +41,7 @@ const TaskPlanning = () => {
 
 	// Task sorting
 	const [taskSearch, setTaskSearch] = useState("");
-	const [taskSort, setTaskSort] = useState("name");
+	const [taskSort, setTaskSort] = useState("none");
 
 	const getFilteredTasks = () => {
 		const filtered = filteredTasks.filter((task) => {
@@ -74,18 +74,18 @@ const TaskPlanning = () => {
 			</Label>
 			<div className="flex flex-row gap-3 mb-3">
 				<Input
-					placeholder="Tìm kiếm nhiệm vụ theo tên..."
+					placeholder="Tìm kiếm nhiệm vụ..."
 					value={taskSearch}
 					onChange={(e) => setTaskSearch(e.target.value)}
 					className="text-sm shadow-md border-green-300"
 				/>
 				<Select value={taskSort} onValueChange={setTaskSort}>
 					<SelectTrigger className="text-sm bg-white w-45 shadow-md border-green-300">
-						<SelectValue placeholder="Sắp xếp" />
+						<SelectValue />
 					</SelectTrigger>
 					<SelectContent className="shadow-md border-green-300">
 						<SelectItem value="none">Không sắp xếp</SelectItem>
-						<SelectItem value="deadline">Hạn chót</SelectItem>
+						<SelectItem value="deadline">Hạn</SelectItem>
 						<SelectItem value="title">Tên</SelectItem>
 					</SelectContent>
 				</Select>

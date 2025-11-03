@@ -28,7 +28,11 @@ const UpcomingTasks = () => {
 			</CardHeader>
 			<CardContent className="space-y-4">
 				{tasks.map((task, index) => (
-					<TaskProgressPattern task={task} color={"cyan"} />
+					<TaskProgressPattern
+						key={index}
+						task={task}
+						color={"cyan"}
+					/>
 				))}
 			</CardContent>
 		</Card>

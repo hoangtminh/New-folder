@@ -66,11 +66,8 @@ export function StudyProvider({ children }) {
 	});
 
 	const startSession = () => {
-		if (
-			!sessionName.trim() ||
-			(sessionTasks.length === 0 && sessionStudyProgress.length === 0)
-		) {
-			toast.error("Please fill session name, select task/study progress");
+		if (sessionTasks.length === 0) {
+			toast.error("Select tasks to begin");
 			return;
 		}
 

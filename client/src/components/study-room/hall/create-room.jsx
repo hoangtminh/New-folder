@@ -17,43 +17,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Plus } from "lucide-react";
 import React, { useState } from "react";
 
-const CreateRoom = () => {
+const CreateRoom = ({ createRoom }) => {
 	const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 	// Room creation form
 	const [roomName, setRoomName] = useState("");
 	const [roomDescription, setRoomDescription] = useState("");
-	const [roomSubject, setRoomSubject] = useState("");
 	const [isPrivate, setIsPrivate] = useState(false);
 	const [roomPassword, setRoomPassword] = useState("");
-	const [maxParticipants, setMaxParticipants] = useState("10");
-
-	const handleCreateRoom = () => {
-		if (roomName.trim()) {
-			// In a real app, this would create the room on the server
-			console.log("Creating room:", {
-				name: roomName,
-				description: roomDescription,
-				subject: roomSubject,
-				isPrivate,
-				password: roomPassword,
-				maxParticipants,
-			});
-
-			// Reset form
-			setRoomName("");
-			setRoomDescription("");
-			setRoomSubject("");
-			setIsPrivate(false);
-			setRoomPassword("");
-			setMaxParticipants("10");
-			setIsCreateDialogOpen(false);
-
-			toast({
-				title: "Phòng học đã được tạo",
-				description: "Phòng học của bạn đã được tạo thành công!",
-			});
-		}
-	};
 
 	return (
 		<Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
@@ -144,7 +114,7 @@ const CreateRoom = () => {
 					</div>
 					<div className="flex w-full justify-end">
 						<Button
-							onClick={handleCreateRoom}
+							onClick={createRoom}
 							className="bg-blue-500 px-5 hover:bg-blue-700"
 						>
 							Tạo phòng

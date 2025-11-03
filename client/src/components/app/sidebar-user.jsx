@@ -20,7 +20,7 @@ const SidebarUser = () => {
 			className={`flex items-center gap-3 py-3 px-2 rounded-lg bg-white/60 backdrop-blur-sm shadow-sm`}
 		>
 			<Avatar className="h-10 w-10 ring-2 ring-blue-200">
-				<AvatarImage src="/placeholder.svg" />
+				<AvatarImage src="" />
 				<AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-500 text-white">
 					<User className="h-5 w-5" />
 				</AvatarFallback>

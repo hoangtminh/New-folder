@@ -26,22 +26,33 @@ const PrepareTracking = () => {
 					Chuẩn bị phiên học
 				</CardTitle>
 			</CardHeader>
-			<CardContent className="w-full space-y-4 ">
+			<CardContent className="w-full flex flex-col justify-center items-center space-y-4 ">
 				<div className="flex flex-row gap-4 w-full items-start">
-					<div className="flex flex-col gap-4 p-4 w-[60%] bg-white border border-green-400 rounded-lg shadow-md">
-						<SetNameDescription />
-						<TagSelection />
+					<div className="flex flex-col w-[60%] p-4 items-center gap-4 bg-white border border-green-400 rounded-lg shadow-md">
+						<div>
+							<StudyMethod />
+							<TagSelection />
+						</div>
+						<Button
+							onClick={startSession}
+							className="w-[60%] bg-green-500 hover:bg-green-600 hover:cursor-pointer"
+							size="lg"
+						>
+							<Play className="h-5 w-5 mr-2" />
+							Bắt đầu phiên học
+						</Button>
 					</div>
-					<div className="w-[70%] p-4">
-						<StudyMethod />
+
+					<div className="w-[70%]">
+						<TaskPlanning />
 					</div>
 				</div>
 
 				{/* Task Planning */}
-				<div className="grid grid-cols-2 gap-3	">
-					<TaskPlanning />
+				{/* <div className="grid grid-cols-2 gap-3	">
+					<SetNameDescription />
 					<StudyProgressPlanning />
-				</div>
+				</div> */}
 
 				<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
 					{/* Camera Section */}
@@ -50,14 +61,6 @@ const PrepareTracking = () => {
 				</div>
 
 				{/* Control Buttons */}
-				<Button
-					onClick={startSession}
-					className="w-full bg-green-600 hover:bg-green-700 hover:cursor-pointer"
-					size="lg"
-				>
-					<Play className="h-5 w-5 mr-2" />
-					Bắt đầu phiên học
-				</Button>
 			</CardContent>
 		</Card>
 	);

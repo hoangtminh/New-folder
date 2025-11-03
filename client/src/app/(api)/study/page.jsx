@@ -17,17 +17,19 @@ export default function TrackingPage() {
 
 	return (
 		<div className="space-y-6">
-			<div className="flex flex-col">
-				<h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-					Học tập
-				</h1>
-				<p className="text-muted-foreground">
-					Hãy bắt đầu phiên học của bạn
-				</p>
-			</div>
-			<div>
-				{/* Progress Section */}
-				<ProgressCard />
+			<div className="flex">
+				<div className="flex flex-col w-full">
+					<h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+						Học tập
+					</h1>
+					<p className="text-muted-foreground">
+						Hãy bắt đầu phiên học của bạn
+					</p>
+				</div>
+				<div className="w-full">
+					{/* Progress Section */}
+					<ProgressCard />
+				</div>
 			</div>
 			<div id="#study">
 				{/* Session Setup Card */}
@@ -39,7 +41,7 @@ export default function TrackingPage() {
 				{/* Left Column - Session Setup */}
 				<div className="lg:col-span-3 space-y-6">
 					<TodaySession />
-					<StudyProgress />
+					{/* <StudyProgress /> */}
 				</div>
 
 				{/* Right Column - Goals and Tag Management */}
